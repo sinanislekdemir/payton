@@ -82,7 +82,7 @@ examples/
 
 ## Coding Conventions
 
-- **Python ≥3.11**, no `from __future__ import annotations`
+- **Python ≥3.12**, no `from __future__ import annotations`
 - **Imports**: stdlib → blank → third-party → blank → internal (absolute paths: `from payton.math.vector import Vector3D`)
 - **Imports**: one per line in parentheses for multi-symbol imports from same module
 - **Optional deps** (pybullet): guarded with `try/except ModuleNotFoundError`
@@ -99,7 +99,7 @@ examples/
 
 ## Dependencies (from pyproject.toml)
 
-Pillow, PyOpenGL, pyrr, PySDL2, Cython, numpy (all required). Python ≥3.11.
+Pillow, PyOpenGL, pyrr, PySDL2, Cython, numpy (all required). Python ≥3.12.
 
 ## Key Files for Reference
 

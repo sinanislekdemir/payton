@@ -1,5 +1,5 @@
 import os
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 from OpenGL.GL import (
@@ -250,7 +250,7 @@ class Material:
             0,
             mode,
             GL_UNSIGNED_BYTE,
-            img_data,
+            cast(Any, img_data),
         )
         glGenerateMipmap(GL_TEXTURE_2D)
         glBindTexture(GL_TEXTURE_2D, 0)
