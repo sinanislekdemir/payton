@@ -1407,7 +1407,7 @@ class Background:
             vertex=background_vertex_shader,
             variables=variables,
         )
-        self._vao = None
+        self._vao: int | None = None
         self.visible = True
         self._start_time: float = time.time()
 
@@ -1495,9 +1495,11 @@ class Background:
         if not self.visible:
             return
 
-        if not self._vao:
-            self._vao = glGenVertexArrays(1)
-            glBindVertexArray(self._vao)
+        vao = self._vao
+        if not vao:
+            vao = int(glGenVertexArrays(1))
+            self._vao = vao
+            glBindVertexArray(vao)
             self._shader.build()
             glBindVertexArray(0)
 
@@ -1525,7 +1527,7 @@ class Background:
                 self._shader.set_matrix4x4_np("inv_proj", inv_proj)
                 self._shader.set_matrix4x4_np("inv_view", inv_view)
 
-        glBindVertexArray(self._vao)
+        glBindVertexArray(vao)
         glDrawArrays(GL_TRIANGLES, 0, 3)
         glBindVertexArray(0)
         self._shader.end()

@@ -1,6 +1,5 @@
-import ctypes
 import logging
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 from OpenGL.GL import (
@@ -629,7 +628,7 @@ class Shader:
             location,
             1,
             g_transpose,
-            value,
+            cast(Any, value),
         )
         return True
 
@@ -673,7 +672,7 @@ class Shader:
         if location == -1:
             return False
         # Send count * 3 values (3 components per vector)
-        glUniform3fv(location, count, value[: count * 3])
+        glUniform3fv(location, count, cast(Any, value[: count * 3]))
         return True
 
     def set_vector3_np(self, variable: str, value: np.ndarray) -> bool:
@@ -686,7 +685,7 @@ class Shader:
         location = self.get_location(variable)
         if location == -1:
             return False
-        glUniform3fv(location, 1, value[:3])
+        glUniform3fv(location, 1, cast(Any, value[:3]))
         return True
 
     def set_vector4_np(self, variable: str, value: np.ndarray) -> bool:
@@ -699,7 +698,7 @@ class Shader:
         location = self.get_location(variable)
         if location == -1:
             return False
-        glUniform4fv(location, 1, value)
+        glUniform4fv(location, 1, cast(Any, value))
         return True
 
     def set_vector3(self, variable: str, value: Vector3D) -> None:
@@ -722,7 +721,7 @@ class Shader:
         if location == -1:
             return False
 
-        glUniform1i(location, ctypes.c_int(value))
+        glUniform1i(location, int(value))
         return True
 
     def set_float(self, variable: str, value: float) -> bool:
@@ -736,7 +735,7 @@ class Shader:
         if location == -1:
             return False
 
-        glUniform1f(location, ctypes.c_float(value))
+        glUniform1f(location, float(value))
         return True
 
     def set_material_properties(
@@ -784,5 +783,5 @@ class Shader:
         import numpy as np
 
         resolution = np.array([width, height], dtype=np.float32)
-        glUniform2fv(location, 1, resolution)
+        glUniform2fv(location, 1, cast(Any, resolution))
         return True

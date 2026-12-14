@@ -1,4 +1,3 @@
-from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -180,7 +179,7 @@ class Light:
             self._shadow_cubemap_fbo = 0
         self._shadow_face_size = 0
 
-    def shadow_face_matrices(self) -> Sequence[Sequence[Sequence[float]]]:
+    def shadow_face_matrices(self) -> list[tuple[Any, list[float], list[float]]]:
         """Return tuple of (target, up) vectors for the six cubemap faces."""
         return _CUBEMAP_FACES
 
