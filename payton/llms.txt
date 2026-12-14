@@ -27,7 +27,7 @@ prototyping, creative coding, simulation, data visualization and games. It ships
 camera, lighting, shadows, materials, GUI, collision, physics and audio so you
 write your idea instead of boilerplate.
 
-* Requires **Python >= 3.11** and a GPU with **OpenGL 3.3+**.
+* Requires **Python >= 3.12** and a GPU with **OpenGL 3.3+**.
 * Needs the system **SDL2** library (`libsdl2` / `libsdl2-dev`) and **ImageMagick**.
 * Optional: `pip install pybullet` for a faster, more accurate physics backend
   (Payton auto-detects it; otherwise a dependency-free built-in engine is used).
@@ -340,6 +340,6 @@ Browse the index in `README.md`, or scrape the repo:
 * Import GL constants **individually** (`from OpenGL.GL import GL_TRIANGLES`),
   never `from OpenGL.GL import *`.
 * Type hints use `Optional[X]` / `List` / `Dict` / `Tuple` from `typing`; this
-  library supports Python 3.11+ and ships inline types (`py.typed`).
+  library supports Python 3.12+ and ships inline types (`py.typed`).
 * On machines without proper GPU drivers, run under MESA:
   `MESA_GL_VERSION_OVERRIDE=3.3 python your_app.py`.

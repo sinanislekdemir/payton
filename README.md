@@ -119,7 +119,7 @@ Everything is optional and off until you need it — but it's all there, waiting
 
 ### Requirements
 
-- Python **3.11+**
+- Python **3.12+**
 - A GPU with **OpenGL 3.3+**
 - **LibSDL2** — `sudo apt install libsdl2-dev` (Debian/Ubuntu)
 - **ImageMagick** — `sudo apt install imagemagick` (Debian/Ubuntu)
