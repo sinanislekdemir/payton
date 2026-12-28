@@ -325,8 +325,8 @@ class AudioEngine:
                         source._playhead
                         + np.arange(take, dtype=np.float64) * source.pitch
                     )
-                    src_indices = np.clip(src_indices, 0, plen - 1).astype(np.int64)
-                    chunk = source.data[src_indices]
+                    int_indices = np.clip(src_indices, 0, plen - 1).astype(np.int64)
+                    chunk = source.data[int_indices]
                 else:
                     chunk = source.data[source._playhead : source._playhead + take]
 
