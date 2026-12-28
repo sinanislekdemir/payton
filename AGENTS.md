@@ -99,7 +99,7 @@ examples/
 
 ## Dependencies (from pyproject.toml)
 
-Pillow, PyOpenGL, pyrr, PySDL2, Cython, numpy (all required). Python ≥3.12.
+Pillow, PyOpenGL, PySDL2, Cython, numpy (all required). Python ≥3.12.
 
 ## Key Files for Reference
 

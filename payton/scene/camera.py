@@ -5,11 +5,17 @@ import math
 from typing import Any
 
 import numpy as np
-import pyrr
 
 from payton.math.functions import add_vectors, sub_vector, vector_transform_4
 from payton.math.geometry import raycast_plane_intersect
-from payton.math.vector import Vector3D
+from payton.math.matrix import (
+    apply_matrix_to_vector,
+    create_look_at,
+    create_orthogonal_projection_matrix,
+    create_perspective_projection,
+    matrix_inverse,
+)
+from payton.math.vector import Vector3D, normalize_vector_np
 from payton.scene.geometry.base import Object
 
 logger = logging.getLogger(__name__)
@@ -319,7 +325,7 @@ class Camera:
             return self._projection, self._view
 
         if self.perspective:
-            proj_matrix = pyrr.matrix44.create_perspective_projection(
+            proj_matrix = create_perspective_projection(
                 self.fov,
                 self.aspect_ratio,
                 self.near,
@@ -332,7 +338,7 @@ class Camera:
             if self.zoom == 0:
                 self.zoom = 0.01
             self.near = max(self.near, 1)
-            proj_matrix = pyrr.matrix44.create_orthogonal_projection_matrix(
+            proj_matrix = create_orthogonal_projection_matrix(
                 left=(-x / self.zoom),
                 right=(x / self.zoom),
                 top=(y / self.zoom),
@@ -348,7 +354,7 @@ class Camera:
 
         target = np.array(list(self.target), dtype=np.float32)
         up = np.array(list(self.up), dtype=np.float32)
-        view_matrix = pyrr.matrix44.create_look_at(eye[:3], target[:3], up[:3])
+        view_matrix = create_look_at(eye[:3], target[:3], up[:3])
         self._view = view_matrix
         self._use_cache = True
         return proj_matrix, view_matrix
@@ -431,25 +437,27 @@ class Camera:
 
         ray_start = np.array([x_f, y_f, 1.0, 1.0], dtype=np.float32)
         proj = self._projection
-        inv_proj = pyrr.matrix44.inverse(proj)
-        eye_coords_ray = pyrr.matrix44.apply_to_vector(inv_proj, ray_start)
+        assert proj is not None
+        inv_proj = matrix_inverse(proj)
+        eye_coords_ray = apply_matrix_to_vector(inv_proj, ray_start)
         eye_coords = np.array(
             [eye_coords_ray[0], eye_coords_ray[1], -1.0, 0.0], dtype=np.float32
         )
         view = self._view
-        inv_view = pyrr.matrix44.inverse(view)
-        ray_end = pyrr.matrix44.apply_to_vector(inv_view, eye_coords)
+        assert view is not None
+        inv_view = matrix_inverse(view)
+        ray_end = apply_matrix_to_vector(inv_view, eye_coords)
 
         if not self.perspective:
             ray_start = np.array([x_f, y_f, 1.0, 1.0], dtype=np.float32)
-            eye_coords_ray = pyrr.matrix44.apply_to_vector(inv_proj, ray_start)
+            eye_coords_ray = apply_matrix_to_vector(inv_proj, ray_start)
             eye_coords = np.array(
                 [eye_coords_ray[0], eye_coords_ray[1], 0.0, 0.0],
                 dtype=np.float32,
             )
-            eye = pyrr.matrix44.apply_to_vector(inv_view, eye_coords)
+            eye = apply_matrix_to_vector(inv_view, eye_coords)
             ray = ray_end - eye
-            ray_dir = pyrr.vector.normalize(ray[0:4])
+            ray_dir = normalize_vector_np(ray[0:4])
             eye[0] -= ray_dir[0] * 500
             eye[1] -= ray_dir[1] * 500
             eye[2] -= ray_dir[2] * 500
@@ -457,7 +465,7 @@ class Camera:
 
             return eye, ray_dir
 
-        ray_dir = pyrr.vector.normalize(ray_end[0:4])
+        ray_dir = normalize_vector_np(ray_end[0:4])
         return (eye, ray_dir)
 
 

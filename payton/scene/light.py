@@ -36,8 +36,8 @@ from OpenGL.GL import (
     glTexImage2D,
     glTexParameteri,
 )
-from pyrr import matrix44
 
+from payton.math.matrix import create_perspective_projection_matrix
 from payton.math.vector import Vector3D
 
 _CUBEMAP_FACES = [
@@ -185,7 +185,7 @@ class Light:
 
     def shadow_projection(self) -> np.ndarray:
         """Return the perspective projection matrix for shadow cubemap faces."""
-        return matrix44.create_perspective_projection_matrix(
+        return create_perspective_projection_matrix(
             90.0,
             1.0,
             0.1,

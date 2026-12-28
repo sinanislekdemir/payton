@@ -356,10 +356,6 @@
           "summary": "Visual configuration applied to a :class:`~payton.scene.scene.Scene`.",
           "properties": {},
           "methods": {}
-        },
-        "physics_client": {
-          "kind": "constant",
-          "value": 0
         }
       }
     },
@@ -4703,7 +4699,7 @@
               "summary": "Create the shadow cubemap FBO and texture."
             },
             "shadow_face_matrices": {
-              "signature": "(self) -> collections.abc.Sequence[collections.abc.Sequence[collections.abc.Sequence[float]]]",
+              "signature": "(self) -> list[tuple[typing.Any, list[float], list[float]]]",
               "summary": "Return tuple of (target, up) vectors for the six cubemap faces."
             },
             "shadow_projection": {

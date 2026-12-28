@@ -1,9 +1,8 @@
 import numpy as np
-import pyrr
 
 from payton.math.functions import distance as distance_native
 from payton.math.types import GArray
-from payton.math.vector import Vector3D
+from payton.math.vector import Vector3D, vector_length
 
 DIFF = 0.0000001
 
@@ -34,7 +33,7 @@ def distance(v1: np.ndarray, v2: np.ndarray) -> float:
     v2 -- Second vector
     """
     v3 = v2 - v1
-    return pyrr.vector3.length(v3)
+    return vector_length(v3)
 
 
 def distance2(v1: np.ndarray, v2: np.ndarray) -> float:
@@ -46,7 +45,7 @@ def distance2(v1: np.ndarray, v2: np.ndarray) -> float:
     v1 = v1[:3]
     v2 = v2[:3]
     v3 = v2 - v1
-    return pyrr.vector3.length(v3) ** 2
+    return vector_length(v3) ** 2
 
 
 def combine(v1: GArray, v2: GArray, f1: float, f2: float) -> np.ndarray:

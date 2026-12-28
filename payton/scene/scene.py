@@ -20,7 +20,6 @@ from dataclasses import dataclass
 from typing import Any, Optional, TypeVar, cast
 
 import numpy as np
-import pyrr
 import sdl2
 from OpenGL.GL import (
     GL_COLOR_BUFFER_BIT,
@@ -66,6 +65,7 @@ from payton.math.geometry import (
     raycast_plane_intersect,
     raycast_triangle_intersect,
 )
+from payton.math.matrix import create_look_at
 from payton.math.vector import Vector3D
 from payton.scene.audio import AudioEngine, AudioSource
 from payton.scene.camera import Camera
@@ -744,7 +744,7 @@ class Scene(Receiver):
                 )
                 glClear(GL_DEPTH_BUFFER_BIT)
 
-                view_mat = pyrr.matrix44.create_look_at(
+                view_mat = create_look_at(
                     eye=np.array(light.position, dtype=np.float32),
                     target=np.array(
                         [
