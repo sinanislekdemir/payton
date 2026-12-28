@@ -1,6 +1,6 @@
 {
   "package": "payton",
-  "version": "1.7.4",
+  "version": "1.7.5",
   "modules": {
     "payton": {
       "doc": "# Payton Library",
